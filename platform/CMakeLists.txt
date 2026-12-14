@@ -11,3 +11,10 @@ foreach(board linht rpi-sx1255 generic)
     add_subdirectory(${board})
   endif()
 endforeach()
+
+# Experimental, requires a matched native library and header.
+option(FART_PLATFORM_BLADERF "Build the native bladeRF backends" OFF)
+if(FART_PLATFORM_BLADERF)
+  add_subdirectory(bladerf)
+  target_sources(fart_daemon PRIVATE rx_queue.c)
+endif()
