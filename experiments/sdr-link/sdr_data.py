@@ -3,6 +3,7 @@
 """Exchange UDP and TCP through FART and isolated GRETAP bridges. No radios."""
 import argparse
 from contextlib import ExitStack
+import json
 import os
 from pathlib import Path
 import re
@@ -16,7 +17,7 @@ from ip_traffic import Endpoint, tcp, udp
 
 
 PAIRS = {"both": ("b210", "bladerf"), "b210": ("b210", "stock"),
-         "bladerf": ("stock", "bladerf")}
+         "bladerf": ("stock", "bladerf"), "stock": ("stock", "stock")}
 
 
 def inside(node, *args):
@@ -58,20 +59,46 @@ def bridge(nodes):
         inside(node, "-6", "addr", "add", f"2001:db8:1::{i}/64", "dev", "brtest", "nodad")
 
 
-def transfers(nodes, dev, prefix, mtu):
+def resolve_bridge(node, peer, remote):
+    """Start real ARP or ND before measuring UDP on a newly created bridge."""
+    expected = json.loads(inside(peer, "-j", "link", "show", "dev", "brtest"))[0]["address"]
+    start = time.monotonic()
+    requests = 0
+    while time.monotonic() - start < 12:
+        rows = json.loads(inside(node, "-j", "neigh", "show", "to", remote, "dev", "brtest"))
+        if len(rows) > 1:
+            raise RuntimeError(f"ambiguous neighbour {remote}")
+        state = set(rows[0]["state"]) if rows else set()
+        if state & {"REACHABLE", "STALE", "DELAY", "PROBE"}:
+            if rows[0].get("lladdr") != expected:
+                raise RuntimeError(f"bridge address mismatch for {remote}")
+            elapsed = time.monotonic() - start
+            print(f"  neighbour={remote} requests={requests} seconds={elapsed:.2f}", flush=True)
+            return
+        if not rows or "FAILED" in state:
+            # NTF_USE asks Linux to resolve the neighbour. Never insert a MAC.
+            inside(node, "neigh", "replace", remote, "dev", "brtest", "nud", "none", "use")
+            requests += 1
+        time.sleep(.1)
+    raise TimeoutError(f"bridge could not resolve {remote}")
+
+
+def transfers(nodes, dev, prefix, mtu, *, cold=False):
     endpoints = [Endpoint(node.pid, prefix + str(i), dev) for i, node in enumerate(nodes, 1)]
-    for node, remote in zip(nodes, reversed(endpoints)):
+    for node, peer, remote in zip(nodes, reversed(nodes), reversed(endpoints)):
         route = inside(node, "route", "get", remote.address)
         if f"dev {dev} " not in route:
             raise RuntimeError(route)
+        if dev == "brtest" and not cold:
+            resolve_bridge(node, peer, remote.address)
     packets = udp(*endpoints, mtu)
     length = tcp(*endpoints)
     print(f"  {dev} IPv{6 if ':' in prefix else 4} udp={packets} tcp_bytes={length} "
           f"mtu={mtu} oversized_rejected=2", flush=True)
 
 
-def run(build, station, stock, pair, profile):
-    print(f"START profile={profile} pair={','.join(pair)}", flush=True)
+def run(build, station, stock, pair, profile, cold=False):
+    print(f"START profile={profile} pair={','.join(pair)} cold={int(cold)}", flush=True)
     with tempfile.TemporaryDirectory(prefix="fart-data-") as directory, ExitStack() as stack:
         tmp = Path(directory)
         medium = tmp / "medium"
@@ -97,26 +124,27 @@ def run(build, station, stock, pair, profile):
                         "-p", str(profile), "-C", f"{i}.ctl", "-o", "net.configure_if=no",
                         "-o", "net.ipv6=fd00:73::/64", "-o", "net.tun=yes",
                         "-o", "auth.mode=off", "-o", "auth.sign=no"]
-                nodes.append(start(board, ["unshare", "--net", "--", *cmd]))
+                nodes.append(start(f"node{i}", ["unshare", "--net", "--", *cmd]))
             for i, node in enumerate(nodes, 1):
                 wait_for(node, tmp / f"{i}.ctl")
             configure(nodes)
             transfers(nodes, "radio0", "10.73.0.", 1500)
             transfers(nodes, "radio0", "fd00:73::ff:fe00:", 1500)
             bridge(nodes)
-            transfers(nodes, "brtest", "192.0.2.", 1400)
-            transfers(nodes, "brtest", "2001:db8:1::", 1400)
+            transfers(nodes, "brtest", "192.0.2.", 1400, cold=cold)
+            transfers(nodes, "brtest", "2001:db8:1::", 1400, cold=cold)
             # Let the last TCP ACK clear the link before sending LEAVE.
             time.sleep(.5)
             if any(p.poll() is not None for p in [channel, *nodes]):
                 raise RuntimeError("premature exit")
             for node in nodes:
                 node.terminate()
-            for board, node in zip(pair, nodes):
+            for i, (board, node) in enumerate(zip(pair, nodes), 1):
                 if node.wait(timeout=10):
                     raise RuntimeError(f"{board} exited with {node.returncode}")
-                logs[board].seek(0)
-                report = logs[board].read()
+                log = logs[f"node{i}"]
+                log.seek(0)
+                report = log.read()
                 tx = re.search(r"simulated SDR: submitted=([1-9]\d*) rejected=0 fault=0\b", report)
                 if board != "stock" and not tx:
                     raise RuntimeError(f"{board} missing clean SDR shutdown")
@@ -132,23 +160,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("--stock", type=Path, help="independently built original fartd")
-    parser.add_argument("--pair", choices=PAIRS, help="both SDRs, or one SDR against stock")
+    parser.add_argument("--pair", choices=PAIRS, help="both SDRs, one against stock, or two stock peers")
+    parser.add_argument("--cold-bridge", action="store_true",
+                        help="send immediately, including bridge discovery in the UDP test")
     parser.add_argument("--profiles", type=int, nargs="+", choices=range(1, 14), default=[8])
     args = parser.parse_args()
     if not hasattr(os, "setns"):
         parser.error("requires Python 3.12 or later on Linux")
-    if args.pair in ("b210", "bladerf") and not args.stock:
-        parser.error("a single SDR needs --stock")
+    if args.pair and args.pair != "both" and not args.stock:
+        parser.error("this comparison needs --stock")
     if os.geteuid() != 0:
         os.execvp("unshare", ["unshare", "--user", "--map-root-user", "--net", "--",
                               sys.executable, "-B", *sys.argv])
     build = args.build.resolve(strict=True)
     station = offline_station(build)
     stock = args.stock.resolve(strict=True) if args.stock else None
-    pairs = [args.pair] if args.pair else (list(PAIRS) if stock else ["both"])
+    pairs = [args.pair] if args.pair else (["both", "b210", "bladerf"] if stock else ["both"])
     for profile in args.profiles:
         for key in pairs:
-            run(build, station, stock, PAIRS[key], profile)
+            run(build, station, stock, PAIRS[key], profile, args.cold_bridge)
 
 
 if __name__ == "__main__":
