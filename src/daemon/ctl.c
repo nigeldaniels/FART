@@ -1936,12 +1936,19 @@ int fd_ctl_exec(struct fd_station *st, char *cmd, char *outbuf, size_t outlen)
                                       : FART_MAC_DEF_HELLO_MS);
     } else if (!strcmp(w[0], "tx") && nw == 2 &&
                (!strcmp(w[1], "on") || !strcmp(w[1], "off"))) {
-        if (!strcmp(w[1], "on") && st->scan_on) {
+        bool on = !strcmp(w[1], "on");
+
+        if (on && (fd_backend_flags(st->cfg.backend) & FD_BACKEND_RX_ONLY)) {
+            snprintf(outbuf, outlen, "error: %s is receive only\n",
+                     st->cfg.backend);
+            return 0;
+        }
+        if (on && st->scan_on) {
             snprintf(outbuf, outlen, "error: the receiver scans: scan off "
                      "first\n");
             return 0;
         }
-        fd_station_set_tx_enable(st, !strcmp(w[1], "on"));
+        fd_station_set_tx_enable(st, on);
     } else if (!strcmp(w[0], "spectrum") && nw <= 2) {
         char *end;
         unsigned long since = 0;
@@ -2028,6 +2035,11 @@ int fd_ctl_exec(struct fd_station *st, char *cmd, char *outbuf, size_t outlen)
         if (fd_parse_traffic(w[1], &t) < 0) {
             snprintf(outbuf, outlen, "error: expected DST,RATE_PPS,SIZE"
                      "[,COUNT[,echo|udp]] or off\n");
+            return 0;
+        }
+        if (t.on && (fd_backend_flags(st->cfg.backend) & FD_BACKEND_RX_ONLY)) {
+            snprintf(outbuf, outlen, "error: %s is receive only\n",
+                     st->cfg.backend);
             return 0;
         }
         fd_station_set_traffic(st, &t);
