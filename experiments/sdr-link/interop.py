@@ -23,17 +23,45 @@ def stop(proc):
             proc.wait()
 
 
-def exchange(station, channel, peer, pair, profile):
+def offline_station(build):
+    station = build / "platform/fart-sdr-station"
+    version = subprocess.check_output([station, "--version"], text=True, timeout=5)
+    if version.splitlines()[:1] != ["fartd offline-sdr-test"]:
+        raise RuntimeError("only the isolated offline test station is accepted")
+    return station
+
+
+def medium_settings(pair, profile, sock):
     # The stock virtual radio accepts at most 8:1 decimation.
     narrow = "stock" in pair and profile <= 6
     rate = 250000 if narrow else 1000000
+    env = dict(os.environ, LC_ALL="C", FART_TEST_CHANNEL=str(sock))
+    env.pop("FART_TEST_NARROW_MEDIUM", None)
+    if narrow:
+        env["FART_TEST_NARROW_MEDIUM"] = "1"
+    return env, ["-s", sock, "-r", str(rate), "-b", str(256 if narrow else 1024),
+                 "-S", "1", "-n", "-70", "-i", "0", "-w", "2"]
+
+
+def station_command(station, peer, board, i, sock, profile):
+    if board == "stock":
+        # Match platform/rpi-sx1255/configs/fartd.ini, including HARQ timing.
+        harq_ms = (45, 45, 45, 45, 50, 50, 55, 55, 50, 50, 40, 50, 50)
+        return [peer, "-s", sock, "-o", "radio.backend=virtual",
+                "-o", "station.network_id=0x4D17", "-o", "mac.turnaround_us=3500",
+                "-o", "mac.phy_rx_latency_us=5120", "-o", "profile1.phy_rx_latency_us=10000",
+                "-o", f"profile{profile}.harq_rx_latency_us={harq_ms[profile-1] * 1000}"]
+    port = {"b210": "TX/RX", "bladerf": "TX1"}[board]
+    return [station, "-c", HERE / (board + ".ini"), "-o", f"radio.rx_device=SIM-{i}",
+            "-o", f"radio.tx_device=arm,0,{port},1,437000000,439000000",
+            "-o", "safety.tx_enable=yes"]
+
+
+def exchange(station, channel, peer, pair, profile):
     with tempfile.TemporaryDirectory(prefix="fart-interop-") as tmp, \
             contextlib.ExitStack() as cleanup:
         sock = Path(tmp) / "medium"
-        env = dict(os.environ, FART_TEST_CHANNEL=str(sock))
-        env.pop("FART_TEST_NARROW_MEDIUM", None)
-        if narrow:
-            env["FART_TEST_NARROW_MEDIUM"] = "1"
+        env, options = medium_settings(pair, profile, sock)
 
         def launch(cmd, name):
             log = cleanup.enter_context((Path(tmp) / name).open("w+"))
@@ -41,9 +69,7 @@ def exchange(station, channel, peer, pair, profile):
             cleanup.callback(stop, proc)
             return proc, log
 
-        medium, _ = launch([channel, "-s", sock, "-r", str(rate), "-b", str(256 if narrow else 1024),
-                            "-m", "freerun", "-S", "1", "-n", "-70", "-i", "0",
-                            "-q", "-w", "2"], "channel")
+        medium, _ = launch([channel, *options, "-m", "freerun", "-q"], "channel")
         for _ in range(300):
             if sock.is_socket():
                 break
@@ -55,20 +81,7 @@ def exchange(station, channel, peer, pair, profile):
 
         stations = []
         for i, board in enumerate(pair, 1):
-            if board == "stock":
-                # Use the timing of platform/rpi-sx1255/configs/fartd.ini.
-                # Virtual defaults assume zero radio turnaround.
-                harq_ms = (45, 45, 45, 45, 50, 50, 55, 55, 50, 50, 40, 50, 50)
-                cmd = [peer, "-s", sock, "-o", "radio.backend=virtual",
-                       "-o", "station.network_id=0x4D17", "-o", "mac.turnaround_us=3500",
-                       "-o", "mac.phy_rx_latency_us=5120", "-o", "profile1.phy_rx_latency_us=10000",
-                       "-o", f"profile{profile}.harq_rx_latency_us={harq_ms[profile-1] * 1000}"]
-            else:
-                port = "TX1" if board == "bladerf" else "TX/RX"
-                cmd = [station, "-c", HERE / (board + ".ini"),
-                       "-o", f"radio.rx_device=SIM-{i}",
-                       "-o", f"radio.tx_device=arm,0,{port},1,437000000,439000000",
-                       "-o", "safety.tx_enable=yes"]
+            cmd = station_command(station, peer, board, i, sock, profile)
             cmd += ["-n", f"peer{i}", "-g", "N0CALL", "-a", str(i), "-p", str(profile),
                     "-S", str(i), "-x", "4", "--no-tun", "-o", "control.socket=none",
                     "-o", "auth.sign=no", "-o", "auth.mode=off", "-T", f"{3-i},{4-i},96"]
@@ -94,11 +107,8 @@ def main():
     ap.add_argument("--profiles", type=int, choices=range(1, 14), nargs="+", default=range(1, 14))
     args = ap.parse_args()
     build = args.build.resolve()
-    station = build / "platform/fart-sdr-station"
+    station = offline_station(build)
     channel = build / "tools/channeld/fart-channeld"
-    version = subprocess.check_output([station, "--version"], text=True).splitlines()[0]
-    if version != "fartd offline-sdr-test":
-        ap.error("only the isolated offline test station is accepted")
     pairs = [("b210", "bladerf")]
     peer = None
     if args.stock:
