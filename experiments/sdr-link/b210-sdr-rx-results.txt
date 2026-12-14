@@ -1,0 +1,200 @@
+B210 native receiver, working tree based on a0635f5
+2026-12-13 Pacific time (2026-12-14 UTC), Linux, x86_64
+Native b210 backend in the B210-only build, using b210.ini.
+The legacy profile 8 b210-rx tests have separate logs.
+
+RF ports empty. No antenna, cable, load or peer. TUN off, TX device empty,
+TX disabled. These tests check device setup, profile changes and sustained
+reception. They cannot establish peer decoding, RF power, ACK timing or ping.
+All three manual checks and the subsequent scripted repeat exited with 0.
+
+1. Cold startup on profile 8
+
+This checks UHD image loading and USB speed after the radio was swapped.
+The device initially appeared on a 480 Mbit/s bus. UHD loaded the standard
+firmware and FPGA images. Linux then reported 5000 Mbit/s and UHD USB 3.
+The initial startup took about 14.6 s. The scripted check allows 35 s for
+the control socket. The UHD register loopback messages refer to register
+access only. There was no RF loopback.
+
+23:42:01.726 fartd[sdrA] info: seed = 2765007102617840622 (from the system; set [station] seed to repeat this run)
+[INFO] [B200] Loading firmware image: /usr/share/uhd/images/usrp_b200_fw.hex...
+[INFO] [B200] Loading FPGA image: /usr/share/uhd/images/usrp_b210_fpga.bin...
+[INFO] [B200] Operating over USB 3.
+23:42:16.302 fartd[sdrA] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+23:42:16.303 fartd[sdrA] info: b210: armed=0 rate=250000 lead_us=2000 guard_us=500 rx_gain=25 tx_gain=0
+23:42:22.329 fartd[sdrA] info: transmitter off, exit
+
+2. Live profile changes with the device fixed at 250000 S/s
+
+Each profile request was followed by a 0.70 s pause, profile readback,
+status and radio queries. Every ID agreed, all TX flags were off, and
+TX burst, drop and xrun counters were zero. Blocks are cumulative.
+The queue reached 13 of 32 blocks during the sweep. This is a maximum
+queue occupancy since startup. It does not measure ACK latency. Changes
+between the two modem rates discard queued samples by design.
+
+ ID  profile              S/s  size  blocks  backend state
+  8  qpsk-110k-r34        250000   256    1187  e0,q3,clip0,gap0,err0,us0
+  1  gmsk-25k-r34          62500    64    1900  e0,q5,clip0,gap0,err0,us0
+  2  qpsk-25k-r34          62500    64    2626  e0,q13,clip0,gap0,err0,us0
+  3  qam16-25k-r12         62500    64    3342  e0,q13,clip0,gap0,err0,us0
+  4  qam16-25k-r34         62500    64    4053  e0,q13,clip0,gap0,err0,us0
+  5  qam64-25k-r34         62500    64    4769  e0,q13,clip0,gap0,err0,us0
+  6  qam256-25k-r34        62500    64    5483  e0,q13,clip0,gap0,err0,us0
+  7  qpsk-110k-r12        250000   256    6213  e0,q13,clip0,gap0,err0,us0
+  9  qam16-110k-r12       250000   256    6944  e0,q13,clip0,gap0,err0,us0
+ 10  qam16-110k-r34       250000   256    7666  e0,q13,clip0,gap0,err0,us0
+ 11  qam64-110k-r34       250000   256    8384  e0,q13,clip0,gap0,err0,us0
+ 12  qam64-110k-r56       250000   256    9097  e0,q13,clip0,gap0,err0,us0
+ 13  qam256-110k-r34      250000   256    9815  e0,q13,clip0,gap0,err0,us0
+  8  qpsk-110k-r34        250000   256   10536  e0,q13,clip0,gap0,err0,us0
+
+Final radio query after the last per-profile snapshot
+radio.blocks=10545
+radio.blocks_blanked=0
+radio.tx_bursts=0
+radio.tx_dropped=0
+radio.tx_wd_trips=0
+radio.tx_late=0
+radio.xruns=0
+23:42:55.732 fartd[sdrA] info: transmitter off, exit
+
+3. Separate sustained runs on profile 8 and profile 1
+
+Reopening each rate catches problems hidden by a short live change. After
+0.5 s to settle, read radio.blocks twice with a 32 s sleep between calls.
+One block spans 1024 us. The target is 31250 additional blocks in each
+run. The small excess includes command overhead. Every snapshot reported
+zero xruns, blanked blocks, TX bursts, drops, late sends and watchdog trips.
+
+ ID  modem S/s  block  before  after   delta  final backend state
+  8     250000    256     514  31772   31258  e0,q3,clip0,gap0,err0,us0
+  1      62500     64     506  31764   31258  e0,q4,clip0,gap0,err0,us0
+
+4. Rerun using the saved checker
+
+From the source root with B set to the build directory
+python3 -B experiments/sdr-link/qualify_sdr_rx.py "$B" b210
+
+This repeats both tests using fresh processes. It also checks for early
+exit, duplicate control fields and unexpected TX history. The sustained
+test allows 0.1 s extra for USB batching. Selected output follows.
+
+Starting b210 sweep on profile 8
+b210 profile=8 modem=250000 block=256 radio=250000 blocks=541 delta=541 state=e0,q1,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=8 modem=250000 block=256 radio=250000 blocks=1235 delta=694 state=e0,q1,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=1 modem=62500 block=64 radio=250000 blocks=1933 delta=698 state=e0,q4,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=2 modem=62500 block=64 radio=250000 blocks=2640 delta=707 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=3 modem=62500 block=64 radio=250000 blocks=3342 delta=702 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=4 modem=62500 block=64 radio=250000 blocks=4045 delta=703 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=5 modem=62500 block=64 radio=250000 blocks=4744 delta=699 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=6 modem=62500 block=64 radio=250000 blocks=5447 delta=703 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=7 modem=250000 block=256 radio=250000 blocks=6150 delta=703 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=9 modem=250000 block=256 radio=250000 blocks=6856 delta=706 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=10 modem=250000 block=256 radio=250000 blocks=7560 delta=704 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=11 modem=250000 block=256 radio=250000 blocks=8266 delta=706 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=12 modem=250000 block=256 radio=250000 blocks=8969 delta=703 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=13 modem=250000 block=256 radio=250000 blocks=9673 delta=704 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=8 modem=250000 block=256 radio=250000 blocks=10377 delta=704 state=e0,q12,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+23:49:42.373 fartd[sdrA] info: b210: armed=0 rate=250000 lead_us=2000 guard_us=500 rx_gain=25 tx_gain=0
+23:49:56.040 fartd[sdrA] info: transmitter off, exit
+Starting b210 sustained RX on profile 8
+b210 profile=8 modem=250000 block=256 radio=250000 blocks=510 delta=510 state=e0,q1,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=8 modem=250000 block=256 radio=250000 blocks=31863 delta=31353 state=e0,q2,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+23:49:57.504 fartd[sdrA] info: b210: armed=0 rate=250000 lead_us=2000 guard_us=500 rx_gain=25 tx_gain=0
+23:50:33.160 fartd[sdrA] info: transmitter off, exit
+Starting b210 sustained RX on profile 1
+b210 profile=1 modem=62500 block=64 radio=250000 blocks=593 delta=593 state=e0,q1,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+b210 profile=1 modem=62500 block=64 radio=250000 blocks=31947 delta=31354 state=e0,q3,clip0,gap0,err0,us0 tx_enable=0 tx_active=0 tx_bursts=0 xruns=0
+23:50:34.556 fartd[sdrA] info: b210: armed=0 rate=250000 lead_us=2000 guard_us=500 rx_gain=25 tx_gain=0
+23:51:10.279 fartd[sdrA] info: transmitter off, exit
+PASS b210 unarmed RX, 13 profiles and two 32-second checks
+
+Offline regression tests on the same source
+(cd experiments/sdr-link && python3 -B -m unittest discover -p 'test_*.py')
+46 passed, including 6 for qualify_sdr_rx.py. Simulated bladeRF responses
+were used in these 6 tests. See tx-results.txt for the earlier physical
+bladeRF sweep.
+
+5. Original manual commands, retained for comparison
+
+Run each block in a separate shell from the project root. Set B to the
+absolute build directory. The checker in section 4 handles failures and
+checks the returned values automatically.
+
+Cold startup
+timeout --kill-after=5 35 "$B/src/daemon/fartd" -c experiments/sdr-link/b210.ini -o radio.backend=b210 -o radio.tx_device= -o safety.tx_enable=no -o net.tun=no -o control.socket=none -o phy.profile=8 -x 3
+
+Profile sweep
+set -eu
+D=$(mktemp -d /tmp/fart-b210-rx.XXXXXXXX)
+B=${B:?set the build directory}
+ctl() { timeout 4 "$B/tools/fartctl/fartctl" -r -s "$D/sock" "$@"; }
+timeout -k 4s 75s "$B/src/daemon/fartd" -c experiments/sdr-link/b210.ini -o radio.backend=b210 -o radio.tx_device= -o safety.tx_enable=no -o net.tun=no -o control.socket="$D/sock" -x 50 2>&1 &
+pid=$!
+trap 'if kill -0 "$pid" 2>/dev/null; then kill -TERM "$pid" 2>/dev/null || true; wait "$pid" || true; fi; rmdir "$D" 2>/dev/null || true' EXIT
+for i in $(seq 1 250); do if [ -S "$D/sock" ]; then break; fi; kill -0 "$pid"; sleep .1; done
+sleep .4
+ctl tx
+ctl status
+for prof in 8 1 2 3 4 5 6 7 9 10 11 12 13 8; do
+  echo "requested=$prof"
+  ctl profile "$prof" | head -2
+  sleep .70
+  ctl profile | grep '^profile.id='
+  ctl status | grep -E '^status\.(backend_state|sample_rate|block_len|phy_profile|radio_rate|tx_active|tx_enable)='
+  ctl radio | grep -E '^radio\.(blocks|tx_bursts|xruns|tx_dropped)='
+done
+ctl tx
+ctl radio
+ctl quit
+wait "$pid"
+trap - EXIT
+rmdir "$D"
+
+Sustained runs
+set -- "$B" b210
+set -eu
+B=${1:?provide build directory}
+BOARD=${2:?choose b210 or bladerf}
+case "$BOARD" in
+  b210|bladerf) ;;
+  *) echo 'expected b210 or bladerf' >&2; exit 2 ;;
+esac
+INI="experiments/sdr-link/$BOARD.ini"
+D=$(mktemp -d)
+SOCK="$D/receiver.ctl"
+pid=
+cleanup_receiver() {
+  if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+    kill -TERM "$pid" 2>/dev/null || true
+    wait "$pid" || true
+  fi
+  rmdir "$D" 2>/dev/null || true
+}
+trap cleanup_receiver EXIT
+receiver_control() { timeout 4 "$B/tools/fartctl/fartctl" -r -s "$SOCK" "$@"; }
+for profile in 8 1; do
+  echo "=== $BOARD sustained profile $profile ==="
+  set -- "$B/src/daemon/fartd" -c "$INI" -o "radio.backend=$BOARD" -o radio.tx_device= -o safety.tx_enable=no --no-tun -C "$SOCK" -p "$profile" -x 55
+  "$@" --check-config
+  timeout -k 4s 100s "$@" 2>&1 &
+  pid=$!
+  for i in $(seq 1 350); do
+    if [ -S "$SOCK" ]; then break; fi
+    kill -0 "$pid"
+    sleep .1
+  done
+  sleep .5
+  receiver_control tx
+  receiver_control status
+  receiver_control radio
+  sleep 32
+  receiver_control radio
+  receiver_control status
+  receiver_control tx
+  receiver_control quit
+  wait "$pid"
+  pid=
+done
