@@ -39,6 +39,7 @@
 #include <string.h>
 #include <sys/socket.h>
 
+#include "backend.h"
 #include "log.h"
 #include "station.h"
 
@@ -128,6 +129,11 @@ int fd_profile_request(struct fd_station *st, unsigned profile, char *err,
     }
     if (prof->id == st->phy_info.phy_id)
         return 1;
+    if (fd_backend_flags(st->cfg.backend) & FD_BACKEND_FIXED_PROFILE) {
+        snprintf(err, errlen, "%s is fixed to profile %u", st->cfg.backend,
+                 st->phy_info.phy_id);
+        return -1;
+    }
     st->prof_want = prof->id;
     st->prof_t0_ms = fd_mono_ms();
     st->prof_deadline_ms = st->prof_t0_ms + PROF_WAIT_MS;

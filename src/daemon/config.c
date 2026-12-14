@@ -1425,7 +1425,8 @@ int fd_config_finish(struct fd_config *c, char *err, size_t errlen)
         errf(err, errlen, "mtu: 68..%u", FART_MAC_MSDU_MAX);
         return -1;
     }
-    if (!fd_backend_find(c->backend)) {
+    const struct fd_backend *backend = fd_backend_find(c->backend);
+    if (!backend) {
         char names[128];
 
         fd_backend_names(names, sizeof(names));
@@ -1433,22 +1434,29 @@ int fd_config_finish(struct fd_config *c, char *err, size_t errlen)
              "(%s)", c->backend, names);
         return -1;
     }
+    if (backend->validate) {
+        const char *why = backend->validate(c);
+
+        if (why) {
+            errf(err, errlen, "backend %s: %s", c->backend, why);
+            return -1;
+        }
+    }
     if (strcmp(c->radio_active, "tx") && strcmp(c->radio_active, "always")) {
         errf(err, errlen, "radio active: expected tx or always");
         return -1;
     }
-    if (c->sim_helper &&
-        !(fd_backend_flags(c->backend) & FD_BACKEND_MEDIUM)) {
+    if (c->sim_helper && !(backend->flags & FD_BACKEND_MEDIUM)) {
         errf(err, errlen, "sim_helper: only with the virtual backend");
         return -1;
     }
     if (c->sim_frontend &&
-        (!(fd_backend_flags(c->backend) & FD_BACKEND_MEDIUM) ||
-         (fd_backend_flags(c->backend) & FD_BACKEND_SPLIT))) {
+        (!(backend->flags & FD_BACKEND_MEDIUM) ||
+         (backend->flags & FD_BACKEND_SPLIT))) {
         errf(err, errlen, "sim_frontend: only with the virtual backend");
         return -1;
     }
-    if (fd_backend_flags(c->backend) & FD_BACKEND_SPLIT) {
+    if (backend->flags & FD_BACKEND_SPLIT) {
         /* the corrections of the receiver run in the PHY of fartd, which
          * gets no samples here */
         if (c->low_if_hz != 0.0 ||

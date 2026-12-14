@@ -33,6 +33,10 @@
 /* The front end runs elsewhere (fart_radio_set_fe()): the station gets
  * events, block powers and spectrum rows, samples only on request. */
 #define FD_BACKEND_SPLIT   0x4u
+/* The operator cannot enable TX or change the initial profile,
+ * respectively, on a backend with these restrictions. */
+#define FD_BACKEND_RX_ONLY       0x8u
+#define FD_BACKEND_FIXED_PROFILE 0x10u
 
 struct obuf;
 
@@ -66,6 +70,9 @@ struct fd_backend {
      * knows; 0 while it does not. The burst log holds the tx line of the
      * burst until then. NULL: the start that send_burst gave is final. */
     int (*tx_moved)(fart_radio_t *r, uint32_t *moved);
+    /* Optional, also for --check-config. Without opening hardware, return
+     * a static explanation for an unsupported configuration, else NULL. */
+    const char *(*validate)(const struct fd_config *cfg);
 };
 
 /* The entry of `name`, or NULL when this fartd has none. */
