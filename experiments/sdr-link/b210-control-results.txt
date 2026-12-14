@@ -1,0 +1,45 @@
+start=2026-12-13T20:46:43.209614-08:00 scheduler=0 nice=0 cpus=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+config=b210-rx.ini seconds=2 min_blocks=1954 serial=auto
+exit=0 wall_s=0.011
+PASS command='status'
+PASS command='tx off'
+PASS command='profile 8'
+PASS command='traffic off'
+PASS command='tx'
+PASS command='status'
+20:46:43.229 fartd[b210bench] info: seed = 6093163276014225969 (from the system; set [station] seed to repeat this run)
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Loading FPGA image: /usr/share/uhd/images/usrp_b210_fpga.bin...
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Detecting internal GPSDO....
+[INFO] [GPS] No GPSDO found
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+20:46:53.538 fartd[b210bench] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+20:46:53.541 fartd[b210bench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+20:46:53.559 fartd[b210bench] info: responses on the data profile: 6 other profiles of the group of profile 8
+20:46:53.559 fartd[b210bench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+20:46:53.559 fartd[b210bench] info: role peer; control frames: not signed, policy off, 0 known keys
+20:46:53.559 fartd[b210bench] info: station b210bench, callsign (none), address fixed, network 0x4d17
+20:46:53.559 fartd[b210bench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), b210-rx
+20:46:53.559 fartd[b210bench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+20:46:53.559 fartd[b210bench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+20:46:53.559 fartd[b210bench] info: mac: aggregation up to 16 MPDUs, 250 ms
+20:46:53.559 fartd[b210bench] info: net: no TUN interface
+20:46:53.559 fartd[b210bench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+20:46:53.559 fartd[b210bench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+20:46:53.563 fartd[b210bench] info: transmitter inhibited by the operator
+20:46:55.561 fartd[b210bench] info: t=2.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 0 bad 0; tun in 0 out 0 no-route 0
+20:46:55.561 fartd[b210bench] info: transmitter off, exit
+20:46:55.589 fartd[b210bench] info: b210-rx summary captured=1954 delivered=1954 idle=1954 tx_refused=0 high_water=2 first_tick=27464749 rate_sps=250026.6 anchor_max_us=628 fault=none
+20:46:55.589 fartd[b210bench] info: b210-rx queue_us samples=1954 p50=119 p99=194 max=290
+20:46:55.589 fartd[b210bench] info: b210-rx processing_us samples=1954 p50=44 p99=119 max=266
+20:46:55.589 fartd[b210bench] info: b210-rx rx_age_us samples=1954 p50=305 p99=458 max=989
+PASS control check delivered=1954
