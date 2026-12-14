@@ -1,0 +1,38 @@
+2026-12-13T22:24:11-08:00
+Profile 8, virtual radio A at 250 kS/s, B at 1 MS/s
+Virtual ACK test, sifs_us=12000, aggregation off
+A 10.73.0.2 dev radio0 src 10.73.0.1 uid 0
+PING 10.73.0.2 (10.73.0.2) from 10.73.0.1 radio0: 55(83) bytes of data.
+
+--- 10.73.0.2 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4507ms
+rtt min/avg/max/mdev = 35.109/42.755/55.262/5.815 ms
+PING 10.73.0.2 (10.73.0.2) from 10.73.0.1 radio0: 56(84) bytes of data.
+
+--- 10.73.0.2 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4508ms
+rtt min/avg/max/mdev = 36.318/42.880/50.051/3.258 ms
+PING 10.73.0.2 (10.73.0.2) from 10.73.0.1 radio0: 1459(1487) bytes of data.
+
+--- 10.73.0.2 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4504ms
+rtt min/avg/max/mdev = 198.624/204.080/213.924/5.165 ms
+B 10.73.0.1 dev radio0 src 10.73.0.2 uid 0
+PING 10.73.0.1 (10.73.0.1) from 10.73.0.2 radio0: 55(83) bytes of data.
+
+--- 10.73.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4509ms
+rtt min/avg/max/mdev = 36.865/42.317/49.794/3.330 ms
+PING 10.73.0.1 (10.73.0.1) from 10.73.0.2 radio0: 56(84) bytes of data.
+
+--- 10.73.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4508ms
+rtt min/avg/max/mdev = 35.971/41.688/52.277/4.285 ms
+PING 10.73.0.1 (10.73.0.1) from 10.73.0.2 radio0: 1459(1487) bytes of data.
+
+--- 10.73.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4508ms
+rtt min/avg/max/mdev = 196.352/203.242/212.504/4.440 ms
+A sifs_us=12000 timeout_us=20480 acked=60 received=60 retries=0 timeouts=0 duplicates=0
+B sifs_us=12000 timeout_us=20480 acked=60 received=60 retries=0 timeouts=0 duplicates=0
+PASS mixed-rate ICMP and ACK counters
