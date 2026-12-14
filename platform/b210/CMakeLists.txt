@@ -10,6 +10,15 @@ target_include_directories(fart_daemon PRIVATE ${rx_includes})
 target_link_libraries(fart_daemon PRIVATE ${UHD_LIBRARY} Threads::Threads)
 
 if(BUILD_TESTING)
+  # Isolate the native adapter from USB, including its transmit entry points.
+  add_executable(test_b210_duplex test_duplex.c duplex.c
+    ${PROJECT_SOURCE_DIR}/src/daemon/log.c)
+  target_include_directories(test_b210_duplex PRIVATE
+    ${rx_includes} ${PROJECT_SOURCE_DIR}/src/daemon ${PROJECT_SOURCE_DIR}/include)
+  target_link_libraries(test_b210_duplex PRIVATE m)
+  add_test(NAME radio_b210_duplex COMMAND test_b210_duplex)
+  set_tests_properties(radio_b210_duplex PROPERTIES TIMEOUT 10)
+
   # Resolve the native calls against test_rx.c only. No board is needed.
   add_executable(test_b210_rx test_rx.c device.c ../rx_queue.c
     ${PROJECT_SOURCE_DIR}/src/daemon/log.c)
