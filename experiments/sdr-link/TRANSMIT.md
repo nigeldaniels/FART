@@ -83,6 +83,10 @@ helper, PA and sleep settings are unsupported.
 
 ## Repeat the offline tests
 
+For TCP and UDP over IPv4, IPv6 and bridged Ethernet, see the
+[application tests against original FART](APPLICATIONS.md). They cover
+all 13 profiles and include a separate cold bridge startup check.
+
 Use a dual-driver build from [the build procedure](TWO_HOST_TEST.md).
 Full Python test discovery needs the original experiment logs for replay.
 The two-host archive omits those logs. In that archive, use
