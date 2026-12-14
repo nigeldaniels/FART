@@ -10,6 +10,15 @@ target_include_directories(fart_daemon PRIVATE ${rx_includes})
 target_link_libraries(fart_daemon PRIVATE ${BLADERF_LIBRARY} Threads::Threads)
 
 if(BUILD_TESTING)
+  # Isolate the native adapter from USB, including its transmit entry points.
+  add_executable(test_bladerf_duplex test_duplex.c duplex.c
+    ${PROJECT_SOURCE_DIR}/src/daemon/log.c)
+  target_include_directories(test_bladerf_duplex PRIVATE
+    ${rx_includes} ${PROJECT_SOURCE_DIR}/src/daemon ${PROJECT_SOURCE_DIR}/include)
+  target_link_libraries(test_bladerf_duplex PRIVATE m)
+  add_test(NAME radio_bladerf_duplex COMMAND test_bladerf_duplex)
+  set_tests_properties(radio_bladerf_duplex PROPERTIES TIMEOUT 10)
+
   # Resolve the native calls against test_rx.c only. No board is needed.
   add_executable(test_bladerf_rx test_rx.c device.c rx.c ../rx_queue.c
     ${PROJECT_SOURCE_DIR}/src/daemon/log.c)
