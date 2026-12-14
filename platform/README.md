@@ -33,9 +33,23 @@ The table also shows on which hardware FART has been tried:
 
 | Directory | Hardware | Status |
 |---|---|---|
+| [`b210/`](b210/) | Linux host with a USB USRP B210 | Experimental `b210` and `b210-rx`. Enable with `-DFART_PLATFORM_B210=ON` and UHD. |
+| [`bladerf/`](bladerf/) | Linux host with a USB bladeRF 2.0 micro | Experimental `bladerf` and `bladerf-rx`. Enable with `-DFART_PLATFORM_BLADERF=ON` and libbladeRF 2.6.0. |
 | [`rpi-sx1255/`](rpi-sx1255/) | Raspberry Pi 3, 4 or Zero 2 W with the SX1255 HAT of the M17 Project: SX1255 transceiver on I2S and SPI, no PA | runs on a Raspberry Pi 3 with the HAT in revision A or B (B for a new build), installer for Raspberry Pi OS (64-bit) of Debian 13 |
 | [`linht/`](linht/) | LinHT handheld: NXP i.MX93, SX1255 transceiver, GRF5604 PA, BQ25792 charger, keypad and 160x128 display | runs on LinHT Rev B and Rev C (Rev D not tested), installer for Rev C |
 | [`generic/`](generic/) | any Linux host: the unit template `fartd@.service` for several instances and the example of a router with two radios (backhaul and hotspot) | no radio backend or helper of its own |
+
+The [B210](b210/configs/fartd.ini) and [bladeRF](bladerf/configs/fartd.ini)
+station examples use profile 8 and a pair of IP addresses on `radio0`.
+Both backends support all 13 profiles. They use the native driver for
+radio control and a shared half-duplex stream for timed bursts. The
+examples leave `radio.tx_device` empty and `safety.tx_enable` off.
+Both radios passed receive sweeps with TX disabled. Timed transmission
+and peer interoperability have been tested in software only.
+
+For a first hardware check, follow the instructions for the
+[B210](b210/README.md) or [bladeRF](bladerf/README.md). Each board has
+a separate `configs/fartd-rx.ini` for receiving profile 8 without TUN.
 
 The Raspberry Pi with the SX1255 HAT uses the same `alsa` backend as the
 LinHT, so `rpi-sx1255/` has only its helper, its configuration, its units
@@ -124,7 +138,10 @@ To add a board, provide these six parts:
 
 5. **Build and tests.** The board has its `platform/<board>/CMakeLists.txt`,
    and its name is in the list of `platform/CMakeLists.txt`. Each board has the
-   option `FART_PLATFORM_<BOARD>`, on by default. A part that needs a
+   option `FART_PLATFORM_<BOARD>`, on by default for established boards.
+   The experimental USB SDRs are opt-in. They use native drivers with a
+   [shared stream](sdr/stream.c) for timed bursts and a separate
+   [receive queue](rx_queue.c) for the profile 8 tools. A part that needs a
    library of the board is built only when the library is found, so every
    host configures and builds the platform and runs its host tests.
 
