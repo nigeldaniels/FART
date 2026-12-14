@@ -24,8 +24,12 @@ if(FART_PLATFORM_B210)
 endif()
 
 if(FART_PLATFORM_BLADERF OR FART_PLATFORM_B210)
-  target_sources(fart_daemon PRIVATE rx_queue.c)
+  target_sources(fart_daemon PRIVATE rx_queue.c sdr/stream.c)
   if(BUILD_TESTING)
+    add_executable(test_sdr_stream sdr/test_stream.c)
+    target_link_libraries(test_sdr_stream PRIVATE fart_daemon)
+    add_test(NAME radio_sdr_stream COMMAND test_sdr_stream)
+    set_tests_properties(radio_sdr_stream PROPERTIES TIMEOUT 30)
     # Digital injection is confined to this separate receiver experiment.
     add_executable(fart-rx-load ${PROJECT_SOURCE_DIR}/experiments/sdr-link/rx_load.c)
     target_include_directories(fart-rx-load PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
