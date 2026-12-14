@@ -1,0 +1,144 @@
+start=2026-12-13T21:30:19.661279-08:00 scheduler=0 nice=0 cpus=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+source=b210 serial=auto station=virtual hardware_tx=off
+run=1/3
+load source=b210 profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+21:30:21.620 fartd[rx-load] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+21:30:53.644 fartd[rx-load] info: b210-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=4 first_tick=27286877 rate_sps=250004.5 anchor_max_us=516 fault=none
+21:30:53.644 fartd[rx-load] info: b210-rx queue_us samples=31250 p50=76 p99=929 max=3073
+21:30:53.644 fartd[rx-load] info: b210-rx processing_us samples=31250 p50=230 p99=646 max=3919
+21:30:53.644 fartd[rx-load] info: b210-rx rx_age_us samples=31250 p50=290 p99=1153 max=3793
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=96 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=96 samples=256 min=560 p50=1317 p99=2109 max=2532
+load end_to_last_ack_block_us bytes=96 samples=256 min=2305 p50=3066 p99=3688 max=3821
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=1500 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=1500 samples=256 min=2031 p50=3163 p99=4555 max=4798
+load end_to_last_ack_block_us bytes=1500 samples=256 min=2403 p50=3562 p99=5194 max=5430
+load power calibration_dbfs=-74.42 background_dbfs=-74.31 burst_to_background_db=11.89
+load summary blocks=31250 over_1024us=265 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 virtual ACKs and CRCs
+21:30:19.674 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:30:19.696 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:30:19.696 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:30:19.697 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:30:19.697 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:30:19.697 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmpv3aroqji/m.sock
+21:30:19.697 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:30:19.697 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:30:19.697 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:30:19.697 fartd[ackbench] info: net: no TUN interface
+21:30:19.697 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:30:19.697 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:30:24.622 fartd[ackbench] info: busy channel: clear (cause -, foreign 0 %, FART 4 % of 10 s, carrier 3.1 dB at -3906 Hz, peak -61.7 dBFS, floor -74.2 dBFS)
+21:30:53.621 fartd[ackbench] info: t=32.0 s: msdu sent 0 acked 0 received 512 dropped 0; mpdu tx 512 retry 0 fail 0 rx 512 bad 0; tun in 0 out 0 no-route 0
+21:30:53.621 fartd[ackbench] info: transmitter off, exit
+bench_exit=0 daemon_exit=0 wall_s=34.605
+PASS run=1 verified_acks=512
+run=2/3
+load source=b210 profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+21:30:56.331 fartd[rx-load] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+21:31:28.354 fartd[rx-load] info: b210-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=3 first_tick=27020771 rate_sps=250005.6 anchor_max_us=530 fault=none
+21:31:28.354 fartd[rx-load] info: b210-rx queue_us samples=31250 p50=81 p99=963 max=3005
+21:31:28.354 fartd[rx-load] info: b210-rx processing_us samples=31250 p50=233 p99=669 max=3660
+21:31:28.354 fartd[rx-load] info: b210-rx rx_age_us samples=31250 p50=265 p99=1097 max=3176
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=96 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=96 samples=256 min=603 p50=1253 p99=2067 max=2156
+load end_to_last_ack_block_us bytes=96 samples=256 min=2400 p50=3020 p99=3650 max=3746
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=1500 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=1500 samples=256 min=2064 p50=3152 p99=4420 max=4992
+load end_to_last_ack_block_us bytes=1500 samples=256 min=2452 p50=3530 p99=5009 max=5454
+load power calibration_dbfs=-74.49 background_dbfs=-74.33 burst_to_background_db=11.84
+load summary blocks=31250 over_1024us=262 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 virtual ACKs and CRCs
+21:30:54.284 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:30:54.306 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:30:54.307 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:30:54.307 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:30:54.307 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:30:54.307 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmpk38v1asb/m.sock
+21:30:54.307 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:30:54.307 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:30:54.307 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:30:54.307 fartd[ackbench] info: net: no TUN interface
+21:30:54.307 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:30:54.307 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:30:59.332 fartd[ackbench] info: busy channel: clear (cause -, foreign 0 %, FART 4 % of 10 s, carrier 2.4 dB at -8789 Hz, peak -61.8 dBFS, floor -74.3 dBFS)
+21:31:28.331 fartd[ackbench] info: t=32.0 s: msdu sent 0 acked 0 received 512 dropped 0; mpdu tx 512 retry 0 fail 0 rx 512 bad 0; tun in 0 out 0 no-route 0
+21:31:28.331 fartd[ackbench] info: transmitter off, exit
+bench_exit=0 daemon_exit=0 wall_s=34.689
+PASS run=2 verified_acks=512
+run=3/3
+load source=b210 profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+21:31:30.924 fartd[rx-load] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+21:32:02.948 fartd[rx-load] info: b210-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=5 first_tick=27049008 rate_sps=250005.1 anchor_max_us=448 fault=none
+21:32:02.948 fartd[rx-load] info: b210-rx queue_us samples=31250 p50=70 p99=1360 max=4920
+21:32:02.948 fartd[rx-load] info: b210-rx processing_us samples=31250 p50=233 p99=839 max=5840
+21:32:02.948 fartd[rx-load] info: b210-rx rx_age_us samples=31250 p50=265 p99=1571 max=5135
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=96 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=96 samples=256 min=585 p50=1314 p99=2086 max=2235
+load end_to_last_ack_block_us bytes=96 samples=256 min=2208 p50=3042 p99=3723 max=4157
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=1500 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=1500 samples=256 min=2318 p50=3372 p99=5664 max=6179
+load end_to_last_ack_block_us bytes=1500 samples=256 min=2590 p50=3741 p99=6540 max=6832
+load power calibration_dbfs=-74.47 background_dbfs=-74.33 burst_to_background_db=11.87
+load summary blocks=31250 over_1024us=277 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 virtual ACKs and CRCs
+21:31:28.972 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:31:28.993 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:31:28.993 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:31:28.993 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:31:28.994 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:31:28.994 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmpvfajffw8/m.sock
+21:31:28.994 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:31:28.994 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:31:28.994 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:31:28.994 fartd[ackbench] info: net: no TUN interface
+21:31:28.994 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:31:28.994 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:31:33.925 fartd[ackbench] info: busy channel: clear (cause -, foreign 0 %, FART 4 % of 10 s, carrier 3.2 dB at -3906 Hz, peak -61.7 dBFS, floor -74.3 dBFS)
+21:32:02.924 fartd[ackbench] info: t=32.0 s: msdu sent 0 acked 0 received 512 dropped 0; mpdu tx 512 retry 0 fail 0 rx 512 bad 0; tun in 0 out 0 no-route 0
+21:32:02.924 fartd[ackbench] info: transmitter off, exit
+bench_exit=0 daemon_exit=0 wall_s=34.726
+PASS run=3 verified_acks=512
+PASS three consecutive runs with 1536 virtual ACKs
