@@ -72,4 +72,7 @@ install(TARGETS fartd fartctl RUNTIME DESTINATION bin)
 
 if(BUILD_TESTING)
   add_subdirectory(tests)
+  if(FART_PLATFORM_B210 OR FART_PLATFORM_BLADERF)
+    add_subdirectory(experiments/sdr-link)
+  endif()
 endif()

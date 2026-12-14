@@ -1,0 +1,57 @@
+start=2026-12-13T21:02:05.731148-08:00 scheduler=0 nice=0 cpus=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+radio=bladerf serial=auto
+run=1/3
+load source=bladerf profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+21:02:09.707 fartd[rx-load] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:02:41.731 fartd[rx-load] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=4 first_tick=3 rate_sps=1000005.5 anchor_max_us=1138 fault=none
+21:02:41.731 fartd[rx-load] info: bladerf-rx queue_us samples=31250 p50=85 p99=1678 max=3614
+21:02:41.731 fartd[rx-load] info: bladerf-rx processing_us samples=31250 p50=51 p99=340 max=3524
+21:02:41.731 fartd[rx-load] info: bladerf-rx rx_age_us samples=31250 p50=2654 p99=4632 max=7262
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=96 samples=256 min=97 p50=208 p99=480 max=703
+load burst_end_to_callback_us bytes=96 samples=256 min=964 p50=3264 p99=5594 max=5606
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=1500 samples=256 min=1199 p50=2082 p99=3318 max=3487
+load burst_end_to_callback_us bytes=1500 samples=256 min=2818 p50=5196 p99=8073 max=8380
+load power calibration_dbfs=-70.42 background_dbfs=-70.35 burst_to_background_db=11.93
+load summary blocks=31250 over_1024us=256 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 payloads and CRCs
+exit=0 wall_s=36.009
+PASS run=1 frames=512
+run=2/3
+load source=bladerf profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+21:02:45.624 fartd[rx-load] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:03:17.650 fartd[rx-load] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=5 first_tick=3 rate_sps=1000013.7 anchor_max_us=1043 fault=none
+21:03:17.650 fartd[rx-load] info: bladerf-rx queue_us samples=31250 p50=102 p99=1607 max=3797
+21:03:17.650 fartd[rx-load] info: bladerf-rx processing_us samples=31250 p50=51 p99=375 max=3728
+21:03:17.650 fartd[rx-load] info: bladerf-rx rx_age_us samples=31250 p50=2680 p99=4663 max=7537
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=96 samples=256 min=119 p50=231 p99=562 max=578
+load burst_end_to_callback_us bytes=96 samples=256 min=814 p50=3365 p99=5707 max=5895
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=1500 samples=256 min=1296 p50=2027 p99=3511 max=3681
+load burst_end_to_callback_us bytes=1500 samples=256 min=2513 p50=5354 p99=8132 max=8734
+load power calibration_dbfs=-70.44 background_dbfs=-70.32 burst_to_background_db=11.88
+load summary blocks=31250 over_1024us=256 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 payloads and CRCs
+exit=0 wall_s=35.919
+PASS run=2 frames=512
+run=3/3
+load source=bladerf profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+21:03:21.578 fartd[rx-load] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:03:53.598 fartd[rx-load] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=7 first_tick=3 rate_sps=1000011.0 anchor_max_us=1158 fault=none
+21:03:53.598 fartd[rx-load] info: bladerf-rx queue_us samples=31250 p50=99 p99=1615 max=3896
+21:03:53.598 fartd[rx-load] info: bladerf-rx processing_us samples=31250 p50=53 p99=358 max=3855
+21:03:53.598 fartd[rx-load] info: bladerf-rx rx_age_us samples=31250 p50=2690 p99=4683 max=7369
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=96 samples=256 min=114 p50=218 p99=491 max=524
+load burst_end_to_callback_us bytes=96 samples=256 min=1002 p50=3444 p99=5647 max=5798
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=1500 samples=256 min=1302 p50=2085 p99=3630 max=3798
+load burst_end_to_callback_us bytes=1500 samples=256 min=2221 p50=5403 p99=8576 max=9167
+load power calibration_dbfs=-70.28 background_dbfs=-70.31 burst_to_background_db=12.02
+load summary blocks=31250 over_1024us=256 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 payloads and CRCs
+exit=0 wall_s=35.947
+PASS run=3 frames=512
+PASS three consecutive RX runs with 1536 verified payloads

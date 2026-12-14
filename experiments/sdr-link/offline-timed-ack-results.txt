@@ -1,0 +1,54 @@
+start=2026-12-13T21:59:22.843410-08:00 scheduler=0 nice=0 cpus=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+source=offline serial=auto station=virtual hardware_tx=off
+capture=complete_burst queue=simulated
+run=1/1
+load source=--self-test profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+load handoff compared=16
+load frames bytes=96 expected=8 offset_0_ok=4 offset_500_ok=4
+load virtual_ack_gap_us bytes=96 samples=8 min=888 p50=924 p99=972 max=972
+load frames bytes=1500 expected=8 offset_0_ok=4 offset_500_ok=4
+load virtual_ack_gap_us bytes=1500 samples=8 min=656 p50=692 p99=740 max=740
+load power calibration_dbfs=-67.78 background_dbfs=-67.78 burst_to_background_db=12.00
+load summary blocks=1954 over_1024us=8 expected=16 matched=16 invalid=0 crc_ok=16 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 virtual ACKs and CRCs
+21:59:22.856 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:59:22.873 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:59:22.873 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:59:22.873 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:59:22.874 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:59:22.874 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmpmc_7vj4y/m.sock
+21:59:22.874 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:59:22.874 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:59:22.874 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:59:22.874 fartd[ackbench] info: net: no TUN interface
+21:59:22.874 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:59:22.874 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:59:23.032 fartd[ackbench] info: t=2.0 s: msdu sent 0 acked 0 received 16 dropped 0; mpdu tx 16 retry 0 fail 0 rx 16 bad 0; tun in 0 out 0 no-route 0
+21:59:23.033 fartd[ackbench] info: transmitter off, exit
+bench_exit=0 daemon_exit=0 wall_s=0.218
+Negative control, address 3, expect bench_exit=1 and zero ACKs
+load source=--self-test profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+load handoff compared=0
+load frames bytes=96 expected=8 offset_0_ok=0 offset_500_ok=0
+load frames bytes=1500 expected=8 offset_0_ok=0 offset_500_ok=0
+load power calibration_dbfs=-67.78 background_dbfs=-67.78 burst_to_background_db=12.00
+load summary blocks=1954 over_1024us=8 expected=16 matched=0 invalid=0 crc_ok=0 crc_fail=0 header_errors=0 gaps=0
+21:59:23.076 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:59:23.094 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:59:23.094 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:59:23.094 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:59:23.095 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:59:23.095 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmp5nkem3ob/m.sock
+21:59:23.095 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:59:23.095 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:59:23.095 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:59:23.095 fartd[ackbench] info: net: no TUN interface
+21:59:23.095 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:59:23.095 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:59:23.219 fartd[ackbench] info: t=2.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 16 bad 0; tun in 0 out 0 no-route 0
+21:59:23.219 fartd[ackbench] info: transmitter off, exit
+bench_exit=1 daemon_exit=0 wall_s=0.189
+PASS run=1 verified_acks=16
+PASS offline ACK and wrong-address checks
