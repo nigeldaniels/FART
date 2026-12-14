@@ -1,0 +1,13 @@
+Profile 8, virtual radio A at 250 kS/s, B at 1 MS/s
+A 10.73.0.2 dev radio0 src 10.73.0.1 uid 0
+PING 10.73.0.2 (10.73.0.2) from 10.73.0.1 radio0: 56(84) bytes of data.
+
+--- 10.73.0.2 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4508ms
+rtt min/avg/max/mdev = 20.797/25.836/42.746/6.220 ms
+B 10.73.0.1 dev radio0 src 10.73.0.2 uid 0
+PING 10.73.0.1 (10.73.0.1) from 10.73.0.2 radio0: 56(84) bytes of data.
+
+--- 10.73.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 4509ms
+rtt min/avg/max/mdev = 21.065/25.490/36.360/4.387 ms
