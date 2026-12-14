@@ -1,0 +1,111 @@
+start=2026-12-13T21:14:13.589338-08:00 scheduler=0 nice=0 cpus=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+source=bladerf serial=auto station=virtual hardware_tx=off
+run=1/3
+load source=bladerf profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+21:14:17.613 fartd[rx-load] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:14:49.633 fartd[rx-load] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=6 first_tick=3 rate_sps=1000043.2 anchor_max_us=1260 fault=none
+21:14:49.633 fartd[rx-load] info: bladerf-rx queue_us samples=31250 p50=397 p99=2370 max=4372
+21:14:49.633 fartd[rx-load] info: bladerf-rx processing_us samples=31250 p50=229 p99=678 max=3941
+21:14:49.633 fartd[rx-load] info: bladerf-rx rx_age_us samples=31250 p50=2937 p99=4609 max=7393
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=96 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=96 samples=256 min=1477 p50=3873 p99=5878 max=6968
+load end_to_last_ack_block_us bytes=96 samples=256 min=3769 p50=5756 p99=7597 max=7766
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=1500 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=1500 samples=256 min=2857 p50=5834 p99=8357 max=8916
+load end_to_last_ack_block_us bytes=1500 samples=256 min=4989 p50=6670 p99=9015 max=9362
+load power calibration_dbfs=-70.41 background_dbfs=-70.23 burst_to_background_db=11.82
+load summary blocks=31250 over_1024us=261 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 virtual ACKs and CRCs
+21:14:13.604 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:14:13.624 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:14:13.624 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:14:13.624 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:14:13.625 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:14:13.625 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmpgr1ub517/m.sock
+21:14:13.625 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:14:13.625 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:14:13.625 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:14:13.625 fartd[ackbench] info: net: no TUN interface
+21:14:13.625 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:14:13.625 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:14:20.618 fartd[ackbench] info: busy channel: clear (cause -, foreign 0 %, FART 4 % of 10 s, carrier 3.4 dB at -3906 Hz, peak -51.9 dBFS, floor -69.8 dBFS)
+21:14:49.619 fartd[ackbench] info: t=32.0 s: msdu sent 0 acked 0 received 512 dropped 0; mpdu tx 512 retry 0 fail 0 rx 512 bad 0; tun in 0 out 0 no-route 0
+21:14:49.619 fartd[ackbench] info: transmitter off, exit
+bench_exit=0 daemon_exit=0 wall_s=36.670
+PASS run=1 verified_acks=512
+run=2/3
+load source=bladerf profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+21:14:54.136 fartd[rx-load] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:15:26.156 fartd[rx-load] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=7 first_tick=3 rate_sps=1000041.3 anchor_max_us=876 fault=none
+21:15:26.156 fartd[rx-load] info: bladerf-rx queue_us samples=31250 p50=364 p99=2332 max=4435
+21:15:26.156 fartd[rx-load] info: bladerf-rx processing_us samples=31250 p50=225 p99=677 max=4107
+21:15:26.156 fartd[rx-load] info: bladerf-rx rx_age_us samples=31250 p50=2959 p99=4618 max=7553
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=96 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=96 samples=256 min=1520 p50=3933 p99=5908 max=6133
+load end_to_last_ack_block_us bytes=96 samples=256 min=3288 p50=5818 p99=7658 max=7752
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=1500 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=1500 samples=256 min=3356 p50=5844 p99=8350 max=8423
+load end_to_last_ack_block_us bytes=1500 samples=256 min=4908 p50=6743 p99=8849 max=9133
+load power calibration_dbfs=-70.06 background_dbfs=-70.21 burst_to_background_db=12.15
+load summary blocks=31250 over_1024us=263 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 virtual ACKs and CRCs
+21:14:50.280 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:14:50.299 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:14:50.299 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:14:50.300 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:14:50.300 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:14:50.300 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmpvi70c308/m.sock
+21:14:50.300 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:14:50.300 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:14:50.300 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:14:50.300 fartd[ackbench] info: net: no TUN interface
+21:14:50.300 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:14:50.300 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:14:57.142 fartd[ackbench] info: busy channel: clear (cause -, foreign 0 %, FART 4 % of 10 s, carrier 3.5 dB at -2930 Hz, peak -54.2 dBFS, floor -70.1 dBFS)
+21:15:26.143 fartd[ackbench] info: t=32.0 s: msdu sent 0 acked 0 received 512 dropped 0; mpdu tx 512 retry 0 fail 0 rx 512 bad 0; tun in 0 out 0 no-route 0
+21:15:26.143 fartd[ackbench] info: transmitter off, exit
+bench_exit=0 daemon_exit=0 wall_s=36.434
+PASS run=2 verified_acks=512
+run=3/3
+load source=bladerf profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+load ack bytes=13 samples=646 blocks=3
+21:15:30.758 fartd[rx-load] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:16:02.778 fartd[rx-load] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=6 first_tick=3 rate_sps=1000044.0 anchor_max_us=974 fault=none
+21:16:02.778 fartd[rx-load] info: bladerf-rx queue_us samples=31250 p50=381 p99=2294 max=4654
+21:16:02.778 fartd[rx-load] info: bladerf-rx processing_us samples=31250 p50=230 p99=662 max=4195
+21:16:02.778 fartd[rx-load] info: bladerf-rx rx_age_us samples=31250 p50=2943 p99=4607 max=7419
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=96 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=96 samples=256 min=1267 p50=3970 p99=6214 max=6476
+load end_to_last_ack_block_us bytes=96 samples=256 min=3576 p50=5754 p99=7692 max=7764
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load virtual_ack_gap_us bytes=1500 samples=256 min=0 p50=508 p99=1012 max=1020
+load end_to_first_ack_block_us bytes=1500 samples=256 min=3113 p50=5774 p99=8270 max=8313
+load end_to_last_ack_block_us bytes=1500 samples=256 min=4934 p50=6687 p99=8622 max=8754
+load power calibration_dbfs=-70.15 background_dbfs=-70.18 burst_to_background_db=12.03
+load summary blocks=31250 over_1024us=256 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=0 gaps=0
+PASS profile 8 virtual ACKs and CRCs
+21:15:26.715 fartd[ackbench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:15:26.736 fartd[ackbench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:15:26.737 fartd[ackbench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:15:26.737 fartd[ackbench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:15:26.737 fartd[ackbench] info: station ackbench, callsign (none), address fixed, network 0x4d17
+21:15:26.737 fartd[ackbench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), virtual /tmp/tmp8k1ndd0k/m.sock
+21:15:26.737 fartd[ackbench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:15:26.737 fartd[ackbench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:15:26.737 fartd[ackbench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:15:26.737 fartd[ackbench] info: net: no TUN interface
+21:15:26.737 fartd[ackbench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:15:26.737 fartd[ackbench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:15:33.763 fartd[ackbench] info: busy channel: clear (cause -, foreign 0 %, FART 4 % of 10 s, carrier 3.3 dB at +2930 Hz, peak -52.6 dBFS, floor -70.1 dBFS)
+21:16:02.763 fartd[ackbench] info: t=32.0 s: msdu sent 0 acked 0 received 512 dropped 0; mpdu tx 512 retry 0 fail 0 rx 512 bad 0; tun in 0 out 0 no-route 0
+21:16:02.764 fartd[ackbench] info: transmitter off, exit
+bench_exit=0 daemon_exit=0 wall_s=36.847
+PASS run=3 verified_acks=512
+PASS three consecutive runs with 1536 virtual ACKs

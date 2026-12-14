@@ -1,0 +1,109 @@
+start=2026-12-13T20:46:55.913518-08:00 scheduler=0 nice=0 cpus=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+config=b210-rx.ini seconds=32 min_blocks=31250 serial=auto
+exit=0 wall_s=0.009
+run=1/3
+20:46:55.931 fartd[b210bench] info: seed = 5393754157855023680 (from the system; set [station] seed to repeat this run)
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+20:46:57.256 fartd[b210bench] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+20:46:57.259 fartd[b210bench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+20:46:57.275 fartd[b210bench] info: responses on the data profile: 6 other profiles of the group of profile 8
+20:46:57.275 fartd[b210bench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+20:46:57.275 fartd[b210bench] info: role peer; control frames: not signed, policy off, 0 known keys
+20:46:57.275 fartd[b210bench] info: station b210bench, callsign (none), address fixed, network 0x4d17
+20:46:57.275 fartd[b210bench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), b210-rx
+20:46:57.275 fartd[b210bench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+20:46:57.275 fartd[b210bench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+20:46:57.275 fartd[b210bench] info: mac: aggregation up to 16 MPDUs, 250 ms
+20:46:57.275 fartd[b210bench] info: net: no TUN interface
+20:46:57.275 fartd[b210bench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+20:46:57.275 fartd[b210bench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+20:47:00.277 fartd[b210bench] info: busy channel: clear (cause -, foreign 0 %, FART 0 % of 10 s, carrier 6.3 dB at +2930 Hz, peak -71.7 dBFS, floor -74.5 dBFS)
+20:47:29.276 fartd[b210bench] info: t=32.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 0 bad 0; tun in 0 out 0 no-route 0
+20:47:29.276 fartd[b210bench] info: transmitter off, exit
+20:47:29.302 fartd[b210bench] info: b210-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=2 first_tick=27603279 rate_sps=250001.8 anchor_max_us=633 fault=none
+20:47:29.302 fartd[b210bench] info: b210-rx queue_us samples=31250 p50=87 p99=184 max=1043
+20:47:29.302 fartd[b210bench] info: b210-rx processing_us samples=31250 p50=39 p99=108 max=349
+20:47:29.302 fartd[b210bench] info: b210-rx rx_age_us samples=31250 p50=288 p99=588 max=1286
+exit=0 wall_s=33.387
+PASS run=1 raw_samples_delivered=8000000 modem_samples_delivered=8000000
+run=2/3
+20:47:29.323 fartd[b210bench] info: seed = 8399007154896951464 (from the system; set [station] seed to repeat this run)
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+20:47:30.653 fartd[b210bench] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+20:47:30.656 fartd[b210bench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+20:47:30.673 fartd[b210bench] info: responses on the data profile: 6 other profiles of the group of profile 8
+20:47:30.673 fartd[b210bench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+20:47:30.673 fartd[b210bench] info: role peer; control frames: not signed, policy off, 0 known keys
+20:47:30.673 fartd[b210bench] info: station b210bench, callsign (none), address fixed, network 0x4d17
+20:47:30.673 fartd[b210bench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), b210-rx
+20:47:30.673 fartd[b210bench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+20:47:30.673 fartd[b210bench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+20:47:30.673 fartd[b210bench] info: mac: aggregation up to 16 MPDUs, 250 ms
+20:47:30.673 fartd[b210bench] info: net: no TUN interface
+20:47:30.673 fartd[b210bench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+20:47:30.673 fartd[b210bench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+20:47:33.675 fartd[b210bench] info: busy channel: clear (cause -, foreign 0 %, FART 0 % of 10 s, carrier 5.6 dB at -2930 Hz, peak -72.6 dBFS, floor -74.4 dBFS)
+20:48:02.674 fartd[b210bench] info: t=32.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 0 bad 0; tun in 0 out 0 no-route 0
+20:48:02.674 fartd[b210bench] info: transmitter off, exit
+20:48:02.698 fartd[b210bench] info: b210-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=4 first_tick=27509031 rate_sps=250005.7 anchor_max_us=730 fault=none
+20:48:02.698 fartd[b210bench] info: b210-rx queue_us samples=31250 p50=113 p99=197 max=2917
+20:48:02.699 fartd[b210bench] info: b210-rx processing_us samples=31250 p50=44 p99=115 max=461
+20:48:02.699 fartd[b210bench] info: b210-rx rx_age_us samples=31250 p50=296 p99=611 max=3225
+exit=0 wall_s=33.394
+PASS run=2 raw_samples_delivered=8000000 modem_samples_delivered=8000000
+run=3/3
+20:48:02.716 fartd[b210bench] info: seed = 13090547528841149269 (from the system; set [station] seed to repeat this run)
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+20:48:04.029 fartd[b210bench] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+20:48:04.032 fartd[b210bench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+20:48:04.050 fartd[b210bench] info: responses on the data profile: 6 other profiles of the group of profile 8
+20:48:04.050 fartd[b210bench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+20:48:04.050 fartd[b210bench] info: role peer; control frames: not signed, policy off, 0 known keys
+20:48:04.051 fartd[b210bench] info: station b210bench, callsign (none), address fixed, network 0x4d17
+20:48:04.051 fartd[b210bench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), b210-rx
+20:48:04.051 fartd[b210bench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+20:48:04.051 fartd[b210bench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+20:48:04.051 fartd[b210bench] info: mac: aggregation up to 16 MPDUs, 250 ms
+20:48:04.051 fartd[b210bench] info: net: no TUN interface
+20:48:04.051 fartd[b210bench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+20:48:04.051 fartd[b210bench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+20:48:07.052 fartd[b210bench] info: busy channel: clear (cause -, foreign 0 %, FART 0 % of 10 s, carrier 6.5 dB at +2930 Hz, peak -72.8 dBFS, floor -74.5 dBFS)
+20:48:36.051 fartd[b210bench] info: t=32.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 0 bad 0; tun in 0 out 0 no-route 0
+20:48:36.051 fartd[b210bench] info: transmitter off, exit
+20:48:36.075 fartd[b210bench] info: b210-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=3 first_tick=27403553 rate_sps=250001.9 anchor_max_us=691 fault=none
+20:48:36.075 fartd[b210bench] info: b210-rx queue_us samples=31250 p50=112 p99=196 max=798
+20:48:36.075 fartd[b210bench] info: b210-rx processing_us samples=31250 p50=42 p99=113 max=308
+20:48:36.075 fartd[b210bench] info: b210-rx rx_age_us samples=31250 p50=322 p99=653 max=3049
+exit=0 wall_s=33.377
+PASS run=3 raw_samples_delivered=8000000 modem_samples_delivered=8000000
+PASS three consecutive RX runs

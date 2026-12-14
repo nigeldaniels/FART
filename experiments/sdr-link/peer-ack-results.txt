@@ -1,0 +1,34 @@
+backend=virtual hardware_tx=off profile=8 rate=250000 block=256 retry_limit=2 noise_seed=1
+PASS A->B bytes=96 case=baseline gap_us=888 timeout_us=8192 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS A->B bytes=96 case=late gap_us=8000 timeout_us=8192 lost=0 blanked=0 unexpected=3 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS A->B bytes=96 case=budget gap_us=8000 timeout_us=31744 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS A->B bytes=96 case=budget-one gap_us=8000 timeout_us=31744 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS A->B bytes=96 case=budget-all gap_us=8000 timeout_us=31744 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS A->B bytes=96 case=sifs gap_us=12152 timeout_us=20480 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS A->B bytes=96 case=sifs-one gap_us=12152 timeout_us=20480 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS A->B bytes=96 case=sifs-all gap_us=12152 timeout_us=20480 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS A->B bytes=1500 case=baseline gap_us=176 timeout_us=8192 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS A->B bytes=1500 case=late gap_us=12000 timeout_us=8192 lost=0 blanked=1 unexpected=2 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS A->B bytes=1500 case=budget gap_us=12000 timeout_us=31744 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS A->B bytes=1500 case=budget-one gap_us=12000 timeout_us=31744 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS A->B bytes=1500 case=budget-all gap_us=12000 timeout_us=31744 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS A->B bytes=1500 case=sifs gap_us=12464 timeout_us=20480 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS A->B bytes=1500 case=sifs-one gap_us=12464 timeout_us=20480 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS A->B bytes=1500 case=sifs-all gap_us=12464 timeout_us=20480 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS B->A bytes=96 case=baseline gap_us=888 timeout_us=8192 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS B->A bytes=96 case=late gap_us=8000 timeout_us=8192 lost=0 blanked=0 unexpected=3 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS B->A bytes=96 case=budget gap_us=8000 timeout_us=31744 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS B->A bytes=96 case=budget-one gap_us=8000 timeout_us=31744 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS B->A bytes=96 case=budget-all gap_us=8000 timeout_us=31744 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS B->A bytes=96 case=sifs gap_us=12152 timeout_us=20480 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS B->A bytes=96 case=sifs-one gap_us=12152 timeout_us=20480 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS B->A bytes=96 case=sifs-all gap_us=12152 timeout_us=20480 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS B->A bytes=1500 case=baseline gap_us=176 timeout_us=8192 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS B->A bytes=1500 case=late gap_us=12000 timeout_us=8192 lost=0 blanked=1 unexpected=2 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS B->A bytes=1500 case=budget gap_us=12000 timeout_us=31744 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS B->A bytes=1500 case=budget-one gap_us=12000 timeout_us=31744 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS B->A bytes=1500 case=budget-all gap_us=12000 timeout_us=31744 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS B->A bytes=1500 case=sifs gap_us=12464 timeout_us=20480 lost=0 blanked=0 unexpected=0 timeouts=0 retries=0 acked=1 failed=0 duplicates=0 delivered=1
+PASS B->A bytes=1500 case=sifs-one gap_us=12464 timeout_us=20480 lost=1 blanked=0 unexpected=0 timeouts=1 retries=1 acked=1 failed=0 duplicates=1 delivered=1
+PASS B->A bytes=1500 case=sifs-all gap_us=12464 timeout_us=20480 lost=3 blanked=0 unexpected=0 timeouts=3 retries=2 acked=0 failed=1 duplicates=2 delivered=1
+PASS 32 virtual peer trials

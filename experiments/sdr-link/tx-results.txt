@@ -1,0 +1,137 @@
+FART working tree based on a0635f5, Linux x86_64, December 13, 2026
+See TRANSMIT.md for commands and methods. No physical transmission.
+The native tests inject driver functions. The virtual station replaces
+the device with a clocked sample buffer and runs the actual stream worker.
+
+1. Connected bladeRF 2.0 micro, libbladeRF 2.6.0-git-09c8208, RX only.
+   The initial gain check read 60 before module enable and 20 after.
+   The adapter now verifies after enabling the channel. Reopened with
+   profile 8 and profile 1, then switched live across all profiles.
+   The profile sweep preceded the later TX guard and HARQ timer edits.
+   No TUN. No peer or antenna. Short continuity check only.
+22:52:34.233 fartd[sdrB] info: bladerf: armed=0 rate=1000000 lead_us=2000 guard_us=500 rx_gain=20 tx_gain=0
+tx.active=0
+tx.enable=0
+profile.name=qpsk-110k-r34
+profile.name=gmsk-25k-r34
+profile.name=qpsk-25k-r34
+profile.name=qam16-25k-r12
+profile.name=qam16-25k-r34
+profile.name=qam64-25k-r34
+profile.name=qam256-25k-r34
+profile.name=qpsk-110k-r12
+profile.name=qam16-110k-r12
+profile.name=qam16-110k-r34
+profile.name=qam64-110k-r34
+profile.name=qam64-110k-r56
+profile.name=qam256-110k-r34
+profile.name=qpsk-110k-r34
+radio.blocks=6052
+radio.blocks_blanked=0
+radio.tx_bursts=0
+radio.tx_dropped=0
+radio.tx_wd_trips=0
+radio.tx_late=0
+radio.xruns=0
+tx.active=0
+tx.enable=0
+22:52:43.476 fartd[sdrB] info: transmitter off, exit
+
+2. Offline builds
+   SDR support off, stock node configuration accepted, B210 rejected.
+   B210 alone, 39/39 selected CTests passed.
+   bladeRF alone, 37/37 selected CTests passed.
+   Dual build, 77/77 selected CTests including the field_test retry passed.
+   Full initial regression run had one intermittent LinHT field_test
+   sound queue failure. It recurred in isolation. fe_golden was skipped.
+   Final regression run excluding field_test, 262 passed and one skipped
+   out of 263. fe_golden skips on a different libm fingerprint.
+   field_test also passed separately with SoX outside the process PATH.
+   The test expects an idle sound queue but the worker can start with
+   SoX installed. No changes made to LinHT or the machine audio settings.
+   AddressSanitizer and UndefinedBehaviorSanitizer, leak checks enabled,
+   radio_sdr_stream, radio_b210_duplex and radio_bladerf_duplex all passed.
+   Python experiment suite, 40/40 passed.
+   radio_sdr_stream, 52 payload and CRC matches plus fault cases.
+   No transmitting hardware was involved in any of these tests.
+
+3. Virtual bidirectional DATA and ACKs, four simulated seconds per trial.
+   Each row reports counts of MAC service data units per daemon.
+   Stock means a separately built pristine a0635f5 fartd using the virtual
+   backend and stock Raspberry Pi turnaround and profile timing.
+   Initial comparison with zero virtual turnaround did not interoperate.
+   A premature reservation rejection on profile 13 was fixed and covered
+   by reserve_during_guard. Below is the complete subsequent run.
+profile A B A-sent/acked/received B-sent/acked/received
+13 b210 bladerf 12/12/8 8/8/12
+13 b210 stock 12/12/8 8/8/12
+13 bladerf stock 12/12/8 8/8/12
+1 b210 bladerf 12/12/8 8/8/12
+1 b210 stock 12/12/8 8/8/12
+1 bladerf stock 12/12/8 8/8/12
+8 b210 bladerf 12/12/8 8/8/12
+8 b210 stock 12/12/8 8/8/12
+8 bladerf stock 12/12/8 8/8/12
+2 b210 bladerf 12/12/8 8/8/12
+2 b210 stock 12/12/8 8/8/12
+2 bladerf stock 12/12/8 8/8/12
+3 b210 bladerf 12/12/8 8/8/12
+3 b210 stock 12/12/8 8/8/12
+3 bladerf stock 12/12/8 8/8/12
+4 b210 bladerf 12/12/8 8/8/12
+4 b210 stock 12/12/8 8/8/12
+4 bladerf stock 12/12/8 8/8/12
+5 b210 bladerf 12/12/8 8/8/12
+5 b210 stock 12/12/8 8/8/12
+5 bladerf stock 12/12/8 8/8/12
+6 b210 bladerf 12/12/8 8/8/12
+6 b210 stock 12/12/8 8/8/12
+6 bladerf stock 12/12/8 8/8/12
+7 b210 bladerf 12/12/8 8/8/12
+7 b210 stock 12/12/8 8/8/12
+7 bladerf stock 12/12/8 8/8/12
+9 b210 bladerf 12/12/8 8/8/12
+9 b210 stock 12/12/8 8/8/12
+9 bladerf stock 12/12/8 8/8/12
+10 b210 bladerf 12/12/8 8/8/12
+10 b210 stock 12/12/8 8/8/12
+10 bladerf stock 12/12/9 9/9/12
+11 b210 bladerf 12/12/8 8/8/12
+11 b210 stock 13/13/8 8/8/13
+11 bladerf stock 12/12/8 8/8/12
+12 b210 bladerf 12/12/8 8/8/12
+12 b210 stock 12/12/8 8/8/12
+12 bladerf stock 12/12/8 8/8/12
+   Total across 39 pairings in this run: 782 sent, 782 ACKed, 782 received.
+
+4. Simulated devices, two Linux namespaces, profile 8. IPv4 configured
+   inside each namespace through iproute2. GRETAP bridge MTU 1400.
+   The negative control kept the stations and the medium running.
+1 -> 10.73.0.2 via radio0 size=55 10/10
+1 -> 10.73.0.2 via radio0 size=56 10/10
+1 -> 10.73.0.2 via radio0 size=1459 10/10
+2 -> 10.73.0.1 via radio0 size=55 10/10
+2 -> 10.73.0.1 via radio0 size=56 10/10
+2 -> 10.73.0.1 via radio0 size=1459 10/10
+1 -> 192.0.2.2 via brtest size=1372 3/3
+2 -> 192.0.2.1 via brtest size=1372 3/3
+1 {'radio.backend': 'b210', 'radio.tx_bursts': '161', 'radio.tx_dropped': '0', 'radio.xruns': '0'}
+2 {'radio.backend': 'bladerf', 'radio.tx_bursts': '162', 'radio.tx_dropped': '0', 'radio.xruns': '0'}
+PASS: disabling simulated TX stopped ping
+
+5. Same isolated IP and GRETAP checks on narrow profile 1.
+1 -> 10.73.0.2 via radio0 size=55 10/10
+1 -> 10.73.0.2 via radio0 size=56 10/10
+1 -> 10.73.0.2 via radio0 size=1459 10/10
+2 -> 10.73.0.1 via radio0 size=55 10/10
+2 -> 10.73.0.1 via radio0 size=56 10/10
+2 -> 10.73.0.1 via radio0 size=1459 10/10
+1 -> 192.0.2.2 via brtest size=1372 3/3
+2 -> 192.0.2.1 via brtest size=1372 3/3
+1 {'radio.backend': 'b210', 'radio.tx_bursts': '167', 'radio.tx_dropped': '0', 'radio.xruns': '0'}
+2 {'radio.backend': 'bladerf', 'radio.tx_bursts': '168', 'radio.tx_dropped': '0', 'radio.xruns': '0'}
+PASS: disabling simulated TX stopped ping
+
+Still needed: physical TX into verified loads, both directions with
+measured attenuation, real ACK timing and ICMP, sustained runs, and real
+stock hardware. These counts do not establish RF performance or safety.

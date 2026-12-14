@@ -1,0 +1,27 @@
+2026-12-13T20:54:18-08:00
+load source=b210 profile=8 rate=250000 block=256 target_db=12 short_samples=1826 long_samples=21716
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [B200] Detected Device: B210
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Performing register loopback test...
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 32.000000 MHz...
+[INFO] [B200] Actually got clock rate 32.000000 MHz.
+20:54:19.953 fartd[rx-load] info: b210-rx: UHD=4.6.0.0+ds1-5.1ubuntu0.24.04.1 channel=0 antenna=RX2 rate=250000 master_hz=32000000 frequency_hz=438100000.0 gain_db=25.0 max_packet_samples=256
+20:54:51.977 fartd[rx-load] info: b210-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=3 first_tick=27528489 rate_sps=250002.9 anchor_max_us=546 fault=none
+20:54:51.977 fartd[rx-load] info: b210-rx queue_us samples=31250 p50=72 p99=491 max=2758
+20:54:51.977 fartd[rx-load] info: b210-rx processing_us samples=31250 p50=54 p99=308 max=3642
+20:54:51.977 fartd[rx-load] info: b210-rx rx_age_us samples=31250 p50=247 p99=745 max=3277
+load frames bytes=96 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=96 samples=256 min=122 p50=199 p99=429 max=563
+load burst_end_to_callback_us bytes=96 samples=256 min=292 p50=982 p99=1674 max=1690
+load frames bytes=1500 expected=256 offset_0_ok=128 offset_500_ok=128
+load final_block_to_callback_us bytes=1500 samples=256 min=1187 p50=1916 p99=3277 max=3598
+load burst_end_to_callback_us bytes=1500 samples=256 min=1653 p50=2678 p99=4359 max=4453
+load power calibration_dbfs=-74.61 background_dbfs=-74.50 burst_to_background_db=11.89
+load summary blocks=31250 over_1024us=256 expected=512 matched=512 invalid=0 crc_ok=512 crc_fail=0 header_errors=1 gaps=0
+PASS profile 8 payloads and CRCs

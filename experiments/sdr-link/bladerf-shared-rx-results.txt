@@ -1,0 +1,76 @@
+start=2026-12-13T21:03:53.973333-08:00 scheduler=0 nice=0 cpus=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+config=bladerf-rx.ini seconds=32 min_blocks=31250 serial=auto
+exit=0 wall_s=0.012
+run=1/3
+21:03:53.996 fartd[bladebench] info: seed = 5339027892464231503 (from the system; set [station] seed to repeat this run)
+21:03:57.368 fartd[bladebench] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:03:57.371 fartd[bladebench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:03:57.386 fartd[bladebench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:03:57.386 fartd[bladebench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:03:57.387 fartd[bladebench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:03:57.387 fartd[bladebench] info: station bladebench, callsign (none), address fixed, network 0x4d17
+21:03:57.387 fartd[bladebench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), bladerf-rx
+21:03:57.387 fartd[bladebench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:03:57.387 fartd[bladebench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:03:57.387 fartd[bladebench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:03:57.387 fartd[bladebench] info: net: no TUN interface
+21:03:57.387 fartd[bladebench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:03:57.387 fartd[bladebench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:04:00.392 fartd[bladebench] info: busy channel: clear (cause -, foreign 0 %, FART 0 % of 10 s, carrier 6.7 dB at +2930 Hz, peak -53.7 dBFS, floor -70.2 dBFS)
+21:04:29.393 fartd[bladebench] info: t=32.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 0 bad 0; tun in 0 out 0 no-route 0
+21:04:29.393 fartd[bladebench] info: transmitter off, exit
+21:04:29.408 fartd[bladebench] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=4 first_tick=3 rate_sps=1000012.5 anchor_max_us=1129 fault=none
+21:04:29.408 fartd[bladebench] info: bladerf-rx queue_us samples=31250 p50=83 p99=232 max=1603
+21:04:29.408 fartd[bladebench] info: bladerf-rx processing_us samples=31250 p50=35 p99=132 max=424
+21:04:29.409 fartd[bladebench] info: bladerf-rx rx_age_us samples=31250 p50=2664 p99=4658 max=5877
+exit=0 wall_s=35.429
+PASS run=1 raw_samples_delivered=32000000 modem_samples_delivered=8000000
+run=2/3
+21:04:29.427 fartd[bladebench] info: seed = 14948696846364955454 (from the system; set [station] seed to repeat this run)
+21:04:32.588 fartd[bladebench] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:04:32.591 fartd[bladebench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:04:32.607 fartd[bladebench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:04:32.607 fartd[bladebench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:04:32.608 fartd[bladebench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:04:32.608 fartd[bladebench] info: station bladebench, callsign (none), address fixed, network 0x4d17
+21:04:32.608 fartd[bladebench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), bladerf-rx
+21:04:32.608 fartd[bladebench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:04:32.608 fartd[bladebench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:04:32.608 fartd[bladebench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:04:32.608 fartd[bladebench] info: net: no TUN interface
+21:04:32.608 fartd[bladebench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:04:32.608 fartd[bladebench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:04:35.612 fartd[bladebench] info: busy channel: clear (cause -, foreign 0 %, FART 0 % of 10 s, carrier 6.4 dB at +2930 Hz, peak -53.8 dBFS, floor -70.3 dBFS)
+21:05:04.614 fartd[bladebench] info: t=32.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 0 bad 0; tun in 0 out 0 no-route 0
+21:05:04.614 fartd[bladebench] info: transmitter off, exit
+21:05:04.629 fartd[bladebench] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=4 first_tick=3 rate_sps=1000022.6 anchor_max_us=912 fault=none
+21:05:04.630 fartd[bladebench] info: bladerf-rx queue_us samples=31250 p50=77 p99=223 max=885
+21:05:04.630 fartd[bladebench] info: bladerf-rx processing_us samples=31250 p50=35 p99=120 max=400
+21:05:04.630 fartd[bladebench] info: bladerf-rx rx_age_us samples=31250 p50=2630 p99=4615 max=5241
+exit=0 wall_s=35.221
+PASS run=2 raw_samples_delivered=32000000 modem_samples_delivered=8000000
+run=3/3
+21:05:04.651 fartd[bladebench] info: seed = 6787393121132574346 (from the system; set [station] seed to repeat this run)
+21:05:07.994 fartd[bladebench] info: bladerf-rx: libbladeRF=2.6.0-git-09c8208 channel=RX0 rate=1000000 frequency_hz=438100000 gain_db=20
+21:05:07.997 fartd[bladebench] info: phy: LDPC code for the payload of the bursts that this station sends (default of the profile)
+21:05:08.015 fartd[bladebench] info: responses on the data profile: 6 other profiles of the group of profile 8
+21:05:08.016 fartd[bladebench] info: carrier sense: auto threshold, noise floor mean, busy after 1 block of 1024 us (shortest sync 640 us)
+21:05:08.016 fartd[bladebench] info: role peer; control frames: not signed, policy off, 0 known keys
+21:05:08.016 fartd[bladebench] info: station bladebench, callsign (none), address fixed, network 0x4d17
+21:05:08.016 fartd[bladebench] info: radio: 250000 S/s, 256 samples per block (1.02 ms), bladerf-rx
+21:05:08.016 fartd[bladebench] info: phy: profile 8 qpsk-110k-r34, 200.0 kbit/s raw, largest MPDU 1600 bytes
+21:05:08.016 fartd[bladebench] info: phy: burst peak 0.681 of full scale in I or Q; a TX DC correction up to 1.319 fits at tx_level 0.50
+21:05:08.016 fartd[bladebench] info: mac: aggregation up to 16 MPDUs, 250 ms
+21:05:08.016 fartd[bladebench] info: net: no TUN interface
+21:05:08.016 fartd[bladebench] info: net: IPv6 off, radio prefix none; header compression off (profile 8)
+21:05:08.016 fartd[bladebench] info: TX DC: this radio cannot observe its bursts, so the pairs of tx_dc stay and there is no die temperature
+21:05:11.021 fartd[bladebench] info: busy channel: clear (cause -, foreign 0 %, FART 0 % of 10 s, carrier 6.5 dB at -2930 Hz, peak -53.5 dBFS, floor -70.3 dBFS)
+21:05:40.023 fartd[bladebench] info: t=32.0 s: msdu sent 0 acked 0 received 0 dropped 0; mpdu tx 0 retry 0 fail 0 rx 0 bad 0; tun in 0 out 0 no-route 0
+21:05:40.023 fartd[bladebench] info: transmitter off, exit
+21:05:40.037 fartd[bladebench] info: bladerf-rx summary captured=31250 delivered=31250 idle=31250 tx_refused=0 high_water=4 first_tick=3 rate_sps=1000021.7 anchor_max_us=737 fault=none
+21:05:40.037 fartd[bladebench] info: bladerf-rx queue_us samples=31250 p50=49 p99=174 max=1532
+21:05:40.037 fartd[bladebench] info: bladerf-rx processing_us samples=31250 p50=35 p99=94 max=2637
+21:05:40.037 fartd[bladebench] info: bladerf-rx rx_age_us samples=31250 p50=2582 p99=4510 max=7471
+exit=0 wall_s=35.407
+PASS run=3 raw_samples_delivered=32000000 modem_samples_delivered=8000000
+PASS three consecutive RX runs
