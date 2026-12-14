@@ -30,6 +30,12 @@ path = [
 SPDX-FileCopyrightText = "2026 Vlastimil OK5VAS, Andreas OE3ANC, Wojciech SP5WWP"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
+# SDR bench programs, configurations and recorded test data.
+[[annotations]]
+path = "experiments/sdr-link/**"
+SPDX-FileCopyrightText = "2026 FART contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # Documentation, the brand, the logo files, the drawings and Mr. Nibble.
 # The LaTeX style files in docs/style belong to the documentation as well.
 [[annotations]]
